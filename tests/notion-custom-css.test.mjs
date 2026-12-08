@@ -7,72 +7,31 @@ const css = await fs.readFile(
   "utf8",
 );
 
-function fontFaceRulesFor(fontFamily) {
-  const escapedFamily = fontFamily.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const familyDeclaration = new RegExp(
-    `font-family:\\s*["']${escapedFamily}["']\\s*;`,
-  );
-
-  return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)]
-    .map((match) => match[1])
-    .filter((rule) => familyDeclaration.test(rule));
-}
-
-test("maps role-based CJK font families to the intended local sources", () => {
-  const expectedFamilies = new Map([
-    ["NotionRestyleBodyCJK", new Map([
-      [300, "LXGWWenKai-Light"],
-      [400, "LXGWWenKai-Medium"],
-      [500, "LXGWWenKai-Medium"],
-      ["501 900", "LXGW ZhenKai GB"],
-    ])],
-    ["NotionRestyleHeadingCJK", new Map([
-      [400, "TsangerYunHei-W04"],
-      [500, "TsangerYunHei-W05"],
-      [600, "TsangerYunHei-W06"],
-      [700, "TsangerYunHei-W07"],
-    ])],
-  ]);
-
-  for (const [fontFamily, expectedWeights] of expectedFamilies) {
-    const rules = fontFaceRulesFor(fontFamily);
-    assert.equal(
-      rules.length,
-      expectedWeights.size,
-      `${fontFamily} must declare exactly the expected weights`,
-    );
-
-    for (const [weight, localName] of expectedWeights) {
-      const rule = rules.find((candidate) => (
-        new RegExp(`font-weight:\\s*${weight}\\s*;`).test(candidate)
-      ));
-      assert.ok(rule, `${fontFamily} is missing font-weight ${weight}`);
-      assert.match(
-        rule,
-        new RegExp(`src:\\s*local\\(["']${localName}["']\\)(?:\\s*,\\s*local\\([^)]*\\))*\\s*;`),
-      );
-    }
-  }
-
-  const bodyRules = fontFaceRulesFor("NotionRestyleBodyCJK").join("\n");
-  assert.doesNotMatch(bodyRules, /TsangerYunHei/);
-  assert.doesNotMatch(bodyRules, /font-weight:\s*(?:600|700)\s*;/);
-  assert.doesNotMatch(bodyRules, /size-adjust\s*:/);
-  assert.match(
-    bodyRules,
-    /src:\s*local\("LXGW ZhenKai GB"\),\s*local\("LXGWZhenKaiGB"\),\s*local\("LXGW ZhenKai"\),\s*local\("LXGWZhenKai-Regular"\)/,
-  );
+test("uses local Source Han Sans TC and Noto Sans TC fallback for all custom CJK stacks", () => {
+  assert.match(css, /family=Noto\+Sans\+TC:wght@100\.\.900/);
+  assert.doesNotMatch(css, /Noto\+Sans\+SC|Noto Sans SC/);
+  assert.match(css, /family=Oxanium:wght@200\.\.800/);
+  assert.doesNotMatch(css, /NotionRestyle(?:Body|Heading)CJK/);
+  assert.doesNotMatch(css, /LXGWWenKai|LXGW ZhenKai|LXGWZhenKai|TsangerYunHei|STKaiti|PingFang SC/);
+  assert.doesNotMatch(css, /@font-face/);
   assert.doesNotMatch(css, /-webkit-text-stroke\s*:/);
 
   assert.match(
     css,
-    /font-family:\s*"Oxanium",\s*"Pridi",\s*"NotionRestyleBodyCJK",\s*"Noto Sans SC"/,
+    /font-family:\s*"Oxanium",\s*"Pridi",\s*"Source Han Sans TC",\s*"Source Han Sans TC VF",\s*"Noto Sans TC",\s*"PingFang TC"/,
   );
-  assert.match(css, /family=Oxanium:wght@200\.\.800/);
   assert.doesNotMatch(css, /\bCaecilia LT Std\b/);
   assert.match(
     css,
-    /font-family:\s*"Pridi1",\s*"Signika",\s*"Oswald",\s*"Space Grotesk",\s*"NotionRestyleHeadingCJK",\s*"Noto Sans SC"/,
+    /font-family:\s*"Signika",\s*"Source Han Sans TC",\s*"Source Han Sans TC VF",\s*"Noto Sans TC",\s*"PingFang TC"/,
+  );
+  assert.match(
+    css,
+    /font-family:\s*"Pridi1",\s*"Signika",\s*"Oswald",\s*"Space Grotesk",\s*"Source Han Sans TC",\s*"Source Han Sans TC VF",\s*"Noto Sans TC",\s*"PingFang TC"/,
+  );
+  assert.match(
+    css,
+    /font-family:\s*"Cascadia Code NF",\s*Consolas,\s*"Source Han Sans TC",\s*"Source Han Sans TC VF",\s*"Noto Sans TC",\s*monospace/,
   );
   assert.doesNotMatch(css, /\bXinFang\b/);
   assert.doesNotMatch(css, /\bYunHei\b/);
@@ -90,7 +49,7 @@ test("styles the Notion AI home screen that has no chat layout classes", () => {
   );
   assert.match(
     homeRule[2],
-    /font-family:\s*"Oxanium",\s*"Pridi",\s*"NotionRestyleBodyCJK",\s*"Noto Sans SC"/,
+    /font-family:\s*"Oxanium",\s*"Pridi",\s*"Source Han Sans TC",\s*"Source Han Sans TC VF",\s*"Noto Sans TC",\s*"PingFang TC"/,
   );
   assert.match(homeRule[2], /line-height:\s*1\.8em\s*!important\s*;/);
 });
@@ -110,7 +69,7 @@ test("applies the custom Latin font to the sidebar and keeps CJK fonts untouched
   );
   assert.doesNotMatch(
     sidebarRule[2],
-    /NotionRestyle(?:Body|Heading)CJK|Noto Sans SC|STKaiti|TsangerYunHei|LXGWWenKai/,
+    /Source Han Sans TC|Noto Sans TC|PingFang TC|NotionRestyle(?:Body|Heading)CJK|Noto Sans SC|STKaiti|TsangerYunHei|LXGWWenKai/,
   );
   assert.doesNotMatch(
     sidebarRule[2],

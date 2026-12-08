@@ -1,62 +1,9 @@
 /* Notion 自定义字体配置 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Oxanium:wght@200..800&family=Pridi:wght@200;300;400;500;600;700&family=Signika:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Oxanium:wght@200..800&family=Pridi:wght@200;300;400;500;600;700&family=Signika:wght@300..700&display=swap');
 
 /* === Notion AI 形象：保留静态外观，禁用装饰动画 === */
 [id^="agent-acc-"] {
   animation: none !important;
-}
-
-/* === 中文字体映射 === */
-/* 正文：400/500 使用霞鹜文楷 Medium，超过 500 使用霞鹜臻楷 */
-@font-face {
-  font-family: "NotionRestyleBodyCJK";
-  src: local("LXGWWenKai-Light");
-  font-weight: 300;
-}
-
-@font-face {
-  font-family: "NotionRestyleBodyCJK";
-  src: local("LXGWWenKai-Medium");
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "NotionRestyleBodyCJK";
-  src: local("LXGWWenKai-Medium");
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "NotionRestyleBodyCJK";
-  src: local("LXGW ZhenKai GB"), local("LXGWZhenKaiGB"), local("LXGW ZhenKai"), local("LXGWZhenKai-Regular");
-  font-style: normal;
-  font-weight: 501 900;
-  font-display: swap;
-}
-
-/* 标题：按语义字重使用仓耳云黑 */
-@font-face {
-  font-family: "NotionRestyleHeadingCJK";
-  src: local("TsangerYunHei-W04");
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "NotionRestyleHeadingCJK";
-  src: local("TsangerYunHei-W05");
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "NotionRestyleHeadingCJK";
-  src: local("TsangerYunHei-W06");
-  font-weight: 600;
-}
-
-@font-face {
-  font-family: "NotionRestyleHeadingCJK";
-  src: local("TsangerYunHei-W07");
-  font-weight: 700;
 }
 
 /* === 右键 Agent 弹层背景与宽度 === */
@@ -80,7 +27,7 @@ div.notion-collection-item *,
 div.layout-chat *,
 div.chat_sidebar *,
 div.notion-agent-writer-ui :where(div[role="group"].whenContentEditable) * {
-  font-family: "Oxanium", "Pridi", "NotionRestyleBodyCJK", "Noto Sans SC", STKaiti, -apple-system,
+  font-family: "Oxanium", "Pridi", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC", -apple-system,
     BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji",
     Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol" !important;
   font-weight: 500;
@@ -117,7 +64,7 @@ div.notion-divider-block [role="separator"] {
 /* === 页面标题字体 === */
 h1[aria-roledescription="page title"],
 h1[aria-roledescription="page title"] * {
-  font-family: "Signika", "NotionRestyleHeadingCJK", "Noto Sans SC", "PingFang SC", sans-serif !important;
+  font-family: "Signika", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC", sans-serif !important;
   font-weight: 700 !important;
 }
 
@@ -138,21 +85,21 @@ div.notion-sub_sub_header-block div,
 div.notion-sub_sub_header-block h1,
 div.notion-sub_sub_header-block h2,
 div.notion-sub_sub_header-block h3 {
-  font-family: "Pridi1", "Signika", "Oswald", "Space Grotesk", "NotionRestyleHeadingCJK", "Noto Sans SC", "PingFang SC" !important;
+  font-family: "Pridi1", "Signika", "Oswald", "Space Grotesk", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC" !important;
   font-weight: 500 !important;
 }
 
 /* 页面卡片标题使用标题字体，但保留 Notion 自己设置的标题字重 */
 div.notion-page-block:not(.notion-collection-item) a > div[role="button"],
 div.notion-page-block:not(.notion-collection-item) a > div[role="button"] * {
-  font-family: "Pridi1", "Signika", "Oswald", "Space Grotesk", "NotionRestyleHeadingCJK", "Noto Sans SC", "PingFang SC" !important;
+  font-family: "Pridi1", "Signika", "Oswald", "Space Grotesk", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC" !important;
 }
 
 /* === 数据库卡片字体 === */
 /* notion-page-block 也用于卡片标题；在卡片内恢复正文的常规字重 */
 div.notion-collection-item.notion-collection-item,
 div.notion-collection-item.notion-collection-item * {
-  font-family: "Oxanium", "Pridi", "NotionRestyleBodyCJK", "Noto Sans SC", STKaiti, -apple-system,
+  font-family: "Oxanium", "Pridi", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC", -apple-system,
     BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji",
     Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol" !important;
   font-weight: 400 !important;
@@ -168,7 +115,7 @@ div.notion-collection-item .notion-record-icon * {
 /* 页面标题容器也包住侧栏属性；普通属性使用正文样式，保留显式 font-weight */
 div.notion-page-block [role="row"] [role="cell"] div,
 div.notion-page-block [role="row"] [role="cell"] span {
-  font-family: "Oxanium", "Pridi", "NotionRestyleBodyCJK", "Noto Sans SC", STKaiti, -apple-system,
+  font-family: "Oxanium", "Pridi", "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", "PingFang TC", -apple-system,
     BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji",
     Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol" !important;
 }
@@ -181,6 +128,6 @@ div.notion-page-block [role="row"] [role="cell"] span:not([style*="font-weight"]
 /* === 代码块字体（启用连字） === */
 div.notion-code-block [data-content-editable-leaf],
 div.notion-code-block [data-content-editable-leaf] * {
-  font-family: "Cascadia Code NF", Consolas, "NotionRestyleBodyCJK", "Noto Sans SC", monospace !important;
+  font-family: "Cascadia Code NF", Consolas, "Source Han Sans TC", "Source Han Sans TC VF", "Noto Sans TC", monospace !important;
   font-feature-settings: "liga" 1, "calt" 1;
 }
