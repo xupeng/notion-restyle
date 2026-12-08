@@ -152,21 +152,17 @@ Restyle 启动时，保存后会自动热更新到现有标签页；新标签页
 项目内文件，不读取或修改 `~/.config/notion/custom.css`、`gist.json`、Gist 缓存或
 旧 `notion-font-customizer` 的其他配置。
 
-正文英文默认使用 `Oxanium`，加载失败时回退到 `Pridi`。中文字体使用两个按用途命名的
-内部字体族：`NotionRestyleBodyCJK` 的 `300` 使用霞鹜文楷
-Light，`400/500` 使用 Medium，超过 `500` 使用霞鹜臻楷；
-`NotionRestyleHeadingCJK` 将 `400–700` 映射到仓耳云黑 W04–W07。本机需安装能以
-`LXGWWenKai-Light`、`LXGWWenKai-Medium`、`LXGW ZhenKai GB`（或
-`LXGWZhenKaiGB`，也支持旧版 `LXGW ZhenKai` / `LXGWZhenKai-Regular`）和
-`TsangerYunHei-W04` 至 `TsangerYunHei-W07` 识别的字体；任一字体不可用时，浏览器会
-继续按字体栈回退到 `Noto Sans SC`。页面标题英文和数字使用 Signika Bold，中文使用
-仓耳云黑 W07，统一采用 `700` 字重。
+正文英文默认使用 `Oxanium`，加载失败时回退到 `Pridi`。正文、数据库卡片／属性、标题、
+页面标题与代码块中的中文统一使用本机安装的 `Source Han Sans TC`（含可变字体
+`Source Han Sans TC VF`）；本机未安装该字体时，浏览器会按字体栈回退到 Google Fonts
+加载的 `Noto Sans TC`，再回退到 `PingFang TC`。页面标题英文和数字使用 Signika Bold，
+中文使用 `Source Han Sans TC`，统一采用 `700` 字重。
 
-代码块英文和数字使用本机安装的 `Cascadia Code NF`，启用连字；中文沿用正文的
-文楷／臻楷字重映射。
+代码块英文和数字使用本机安装的 `Cascadia Code NF`，启用连字；中文同样使用
+`Source Han Sans TC`（回退 `Noto Sans TC`）。
 
 左侧边栏只把英文和数字换成 `Oxanium`（回退 `Pridi`）；字体栈中不含任何自定义中文字体，
-因此侧边栏里的中文继续使用系统默认中文字体，不会变成霞鹜文楷或仓耳云黑。侧边栏的字号、
+因此侧边栏里的中文继续使用系统默认中文字体，不会变成 `Source Han Sans TC`。侧边栏的字号、
 字重和行高都保持 Notion 原样。
 
 Notion 新的 AI 全屏首页（`/ai`，新会话还没有历史消息）改用哈希类名 DOM，不再包含
